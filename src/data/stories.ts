@@ -1,11 +1,12 @@
+import content from './content.json'
+
 type Original = {
   lines: string[]
   positions: number[]
   captions: number[]
   images: { file: string; alt: string }[]
 }
-declare const __ORIGINALS__: Record<string, Original>
-export const originals = __ORIGINALS__
+export const originals: Record<string, Original> = content
 // The homepage ends with the tourism badge and Queen Manarangi's portrait.
 export const portrait = originals.home.images.at(-1)!
 export const lodgePhotos = originals.home.images.slice(0, -2)
