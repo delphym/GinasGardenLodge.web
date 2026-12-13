@@ -23,7 +23,7 @@ export function Lodges({ enquire }: { enquire: () => void }) {
           [
             'Why stay here?',
             <>
-              Locally owned and built on family land, Gina’s welcomes children
+              Locally owned and built on family land, Gina's welcomes children
               of every age.{' '}
               <a className="underline" href="#read/why-stay-with-us">
                 Discover life in Tautu
@@ -33,7 +33,7 @@ export function Lodges({ enquire }: { enquire: () => void }) {
           ],
           [
             'Beds & guests',
-            'Each lodge sleeps up to four adults, or three adults and two children. There’s a double and a single downstairs, with two singles in the loft.',
+            "Each lodge sleeps up to four adults, or three adults and two children. There's a double and a single downstairs, with two singles in the loft.",
           ],
           [
             'Kitchen & bathroom',

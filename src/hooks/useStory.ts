@@ -11,7 +11,7 @@ export function useStory() {
   useEffect(() => {
     if (!story) return
     const title = document.title
-    document.title = story.title + ' | Gina’s Garden Lodges'
+    document.title = story.title + " | Gina's Garden Lodges"
     window.scrollTo({ top: 0, behavior: 'instant' })
     document.getElementById('reading')?.focus({ preventScroll: true })
     return () => {

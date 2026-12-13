@@ -12,7 +12,7 @@ export const gardenPhotos = [
   ['sunrise.webp', 'Sunrise over the lodges and lagoon'],
   entrance,
   grounds,
-  ['palms.webp', 'A bird’s-eye view of the gardens'],
+  ['palms.webp', "A bird's-eye view of the gardens"],
   ['lagoon.webp', 'The coast of Aitutaki'],
 ]
 
