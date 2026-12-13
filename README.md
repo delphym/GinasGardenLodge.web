@@ -4,7 +4,7 @@ React 19, TypeScript 7, Vite 8 and Tailwind CSS 4 with the React and Tailwind Vi
 
 The enquiry form builds a mailto draft. It does not transmit information to a server, charge guests or reserve rooms. The selected theme is stored locally. Review the accommodation details, contact address and permission to publish with the property owner before public release.
 
-Property details from https://ginasaitutaki.com/. The eight photographs, three additional Hero frames and 27.5-second film are from Daniel’s September 2026 DJI album. Only optimised derivatives are included. The film loads when opened and has an original synthesized instrumental score. Full-size WebP images open from gallery thumbnails. The local, Git-ignored `media-archive/` holds the prior assets. They can also be retrieved from `public/` at commit `0406b88`.
+Property details from https://ginasaitutaki.com/. The eight photographs, six additional Hero frames and 27.5-second film are from Daniel’s September 2026 DJI album. Only optimised derivatives are included. The film loads when opened, starts muted and currently has no audio track. Full-size WebP images open from gallery thumbnails. The local, Git-ignored `media-archive/` holds the prior assets. They can also be retrieved from `public/` at commit `0406b88`.
 
 ## Original website content
 

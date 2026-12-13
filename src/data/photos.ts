@@ -31,4 +31,11 @@ export const heroPhotos = [
   gardenPhotos[2],
   ['rooftops.webp', 'Lodge roofs framed by coconut palms from above'],
   ['sandbar.webp', 'A sandbar in the turquoise waters of Aitutaki Lagoon'],
+  [
+    'lagoon-view.webp',
+    'View of the lagoon toward the main island and the lodge',
+  ],
+  ['palm-grove.webp', 'The four lodges nestled among the palms from above'],
+  ['morning-garden.webp', 'Morning light across the lawn and green verandahs'],
+  ['above-lawn.webp', 'Looking down over the garden and lodge roofs'],
 ]

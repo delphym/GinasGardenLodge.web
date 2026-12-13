@@ -58,8 +58,9 @@ export function MediaDialog({
           src="./aitutaki.mp4"
           controls
           playsInline
+          muted
           autoPlay
-          aria-label="Aerial tour of Gina’s Garden Lodges with instrumental music"
+          aria-label="Aerial tour of Gina’s Garden Lodges"
         />
       ) : typeof modal === 'number' ? (
         <figure {...swipe}>

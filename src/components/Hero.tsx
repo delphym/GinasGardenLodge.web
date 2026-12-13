@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { heroPhotos } from '../data/photos'
 import { Icon } from './Icon'
 import { PhotoControls } from './PhotoControls'
 import { usePhotoNavigation } from '../hooks/usePhotoNavigation'
 
-const intervalMs = 6000
+const intervalMs = 5000
 export function Hero({
   playFilm,
   blocked,
@@ -13,40 +13,74 @@ export function Hero({
   blocked: boolean
 }) {
   const [slide, setSlide] = useState(0)
+  const [layers, setLayers] = useState({ current: 0, previous: -1 })
+  const selectedImage = useRef<HTMLImageElement>(null)
+  useEffect(() => {
+    const image = selectedImage.current
+    if (!image) return
+    const show = () =>
+      setLayers((old) =>
+        old.current === slide ? old : { current: slide, previous: old.current },
+      )
+    if (image.complete && image.naturalWidth) show()
+    else image.addEventListener('load', show)
+    return () => image.removeEventListener('load', show)
+  }, [slide])
   const [playing, setPlaying] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
   const [hidden, setHidden] = useState(document.hidden)
+  const hero = useRef<HTMLElement>(null)
+  const [inView, setInView] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting)
+    })
+    observer.observe(hero.current!)
+    return () => observer.disconnect()
+  }, [])
   useEffect(() => {
     const sync = () => setHidden(document.hidden)
     document.addEventListener('visibilitychange', sync)
     return () => document.removeEventListener('visibilitychange', sync)
   }, [])
   useEffect(() => {
-    if (!playing || hidden || blocked) return
+    if (!playing || hidden || blocked || !inView) return
     const timer = window.setTimeout(
       () => setSlide((slide + 1) % heroPhotos.length),
       intervalMs,
     )
     return () => window.clearTimeout(timer)
-  }, [slide, playing, hidden, blocked])
+  }, [slide, playing, hidden, blocked, inView])
   const move = (by: number) =>
     setSlide((i) => (i + by + heroPhotos.length) % heroPhotos.length)
   const navigation = usePhotoNavigation(move)
   return (
     <section
+      ref={hero}
+      data-transitioning={layers.previous !== -1 || undefined}
       id="home"
       className="hero relative flex items-center text-white"
       {...navigation}
     >
       {heroPhotos.map(([file, alt], i) => {
         const distance = (i - slide + heroPhotos.length) % heroPhotos.length
-        if (distance > 1 && distance !== heroPhotos.length - 1) return null
+        const active = layers.current === i
+        const outgoing = layers.previous === i
+        if (
+          !active &&
+          !outgoing &&
+          distance > 1 &&
+          distance !== heroPhotos.length - 1
+        )
+          return null
         return (
           <img
             key={file}
             className="absolute inset-0 h-full w-full object-cover"
-            aria-hidden={slide !== i}
+            ref={slide === i ? selectedImage : null}
+            aria-hidden={!active}
+            data-outgoing={outgoing || undefined}
             fetchPriority={i === slide ? 'high' : 'low'}
             srcSet={`./medium/${file} 960w, ./${file} 1920w`}
             sizes="100vw"
@@ -87,6 +121,9 @@ export function Hero({
             Watch film
           </button>
         </div>
+      </div>
+      <div className="slide-count" aria-hidden="true">
+        {String(slide + 1).padStart(2, '0')} / {heroPhotos.length}
       </div>
       <div className="dots absolute flex">
         {heroPhotos.map(([id, alt], i) => (
