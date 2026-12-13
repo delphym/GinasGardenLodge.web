@@ -13,7 +13,7 @@ export const gardenPhotos = [
   entrance,
   grounds,
   ['palms.webp', "A bird's-eye view of the gardens"],
-  ['lagoon.webp', 'The coast of Aitutaki'],
+  ['palm-alley.webp', 'A pathway lined with palm trees'],
 ]
 
 export const insidePhotos = [
