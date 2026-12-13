@@ -58,6 +58,9 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:'+';float:right;font-size:1.4rem;line-height:1}
 details[open] summary:after{content:'−'}
 #gallery,#our-story{background:var(--tint)}
+#gallery h2{font-family:inherit;margin:0}
+.gallery-group+.gallery-group{margin-top:clamp(40px,5vw,80px)}
+.gallery-group h3{font:400 clamp(2.25rem,4.1vw,5rem)/1.08 Georgia,serif;letter-spacing:-.045em;margin:18px 0 26px;text-wrap:balance}
 .gallery img{width:100%;aspect-ratio:1.2;object-fit:cover;transition:transform .4s}
 .gallery button:hover img{transform:scale(1.05)}
 footer{padding:38px var(--edge)}
@@ -130,4 +133,8 @@ footer{flex-direction:column;text-align:center}
 .hero img[aria-hidden=true]{opacity:0}
 @media(min-width:761px){
  #the-lodges .feature{align-self:start;height:clamp(500px,46vw,640px)}
+}
+@media(max-width:365px){
+ .hero .controls{gap:4px;right:3%}
+ .dots{left:3%}
 }
