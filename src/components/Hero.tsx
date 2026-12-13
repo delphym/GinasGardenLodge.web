@@ -39,16 +39,22 @@ export function Hero({
       className="hero relative flex items-center text-white"
       {...navigation}
     >
-      {heroPhotos.map(([file, alt], i) => (
-        <img
-          key={file}
-          className="absolute inset-0 h-full w-full object-cover"
-          aria-hidden={slide !== i}
-          fetchPriority={i === 0 ? 'high' : 'auto'}
-          src={'./' + file}
-          alt={alt}
-        />
-      ))}
+      {heroPhotos.map(([file, alt], i) => {
+        const distance = (i - slide + heroPhotos.length) % heroPhotos.length
+        if (distance > 1 && distance !== heroPhotos.length - 1) return null
+        return (
+          <img
+            key={file}
+            className="absolute inset-0 h-full w-full object-cover"
+            aria-hidden={slide !== i}
+            fetchPriority={i === slide ? 'high' : 'low'}
+            srcSet={`./medium/${file} 960w, ./${file} 1920w`}
+            sizes="100vw"
+            src={'./' + file}
+            alt={alt}
+          />
+        )
+      })}
       <div className="relative z-10 heroText">
         <div className="eyebrow flex items-center gap-2">
           <Icon name="pin" />

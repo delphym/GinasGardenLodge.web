@@ -6,19 +6,19 @@ const [entrance, grounds, ...interiors] = lodgePhotos.map(({ file, alt }) => [
 ])
 
 export const gardenPhotos = [
-  ['garden.jpg', 'Flowering trees beside the lodge verandahs'],
-  ['aerial.jpg', 'The four lodges among the palms in Tautu'],
-  ['lawn.jpg', 'Morning light across the lawn'],
-  ['sunrise.jpg', 'Sunrise over the lodges and lagoon'],
+  ['garden.webp', 'Flowering trees beside the lodge verandahs'],
+  ['aerial.webp', 'The four lodges among the palms in Tautu'],
+  ['lawn.webp', 'Morning light across the lawn'],
+  ['sunrise.webp', 'Sunrise over the lodges and lagoon'],
   entrance,
   grounds,
-  ['palms.jpg', 'A bird’s-eye view of the gardens'],
-  ['lagoon.jpg', 'The coast of Aitutaki'],
+  ['palms.webp', 'A bird’s-eye view of the gardens'],
+  ['lagoon.webp', 'The coast of Aitutaki'],
 ]
 
 export const insidePhotos = [
-  ['steps.jpg', 'Coconuts by the front steps'],
-  ['lodge.jpg', 'A green verandah facing the garden'],
+  ['steps.webp', 'Coconuts by the front steps'],
+  ['lodge.webp', 'A green verandah facing the garden'],
   ...interiors,
 ]
 

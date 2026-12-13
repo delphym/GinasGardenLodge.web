@@ -7,7 +7,7 @@ export function StoryLinks() {
           <img
             loading="lazy"
             src={
-              './originals/' +
+              './thumbs/originals/' +
               (c.slug === 'who-i-am' ? portrait : originals[c.slug].images[0])
                 .file
             }

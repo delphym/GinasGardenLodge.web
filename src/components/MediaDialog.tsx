@@ -59,7 +59,7 @@ export function MediaDialog({
           controls
           playsInline
           autoPlay
-          aria-label="Silent aerial tour of Gina’s Garden Lodges and the Aitutaki coast"
+          aria-label="Aerial tour of Gina’s Garden Lodges with instrumental music"
         />
       ) : typeof modal === 'number' ? (
         <figure {...swipe}>

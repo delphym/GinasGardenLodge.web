@@ -2,7 +2,13 @@ import { photos } from '../data/photos'
 export function Lodges({ enquire }: { enquire: () => void }) {
   return (
     <section id="the-lodges" className="split wrap">
-      <img className="feature" src="./aerial.jpg" alt={photos[1][1]} />
+      <img
+        className="feature"
+        src="./aerial.webp"
+        srcSet="./medium/aerial.webp 960w, ./aerial.webp 1920w"
+        sizes="(max-width: 760px) 90vw, 45vw"
+        alt={photos[1][1]}
+      />
       <div>
         <div className="eyebrow">The lodges</div>
         <h2>
