@@ -95,7 +95,7 @@ export function Hero({
           Aitutaki, Cook Islands
         </div>
         <h1>
-          Gina’s Garden
+          Gina's Garden
           <br />
           <i>Lodges</i>
         </h1>

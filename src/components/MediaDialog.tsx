@@ -60,7 +60,7 @@ export function MediaDialog({
           playsInline
           muted
           autoPlay
-          aria-label="Aerial tour of Gina’s Garden Lodges"
+          aria-label="Aerial tour of Gina's Garden Lodges"
         />
       ) : typeof modal === 'number' ? (
         <figure {...swipe}>

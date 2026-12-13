@@ -10,7 +10,7 @@ export function OurStory({ enquire }: { enquire: () => void }) {
         </h2>
         <p className="max-w-2xl mx-auto">
           Queen Manarangi Tutai, a traditional leader on Aitutaki, welcomes
-          guests to lodges built on her family’s land. The gardens are a quiet
+          guests to lodges built on her family's land. The gardens are a quiet
           place for families and independent travellers to settle into village
           life.
         </p>

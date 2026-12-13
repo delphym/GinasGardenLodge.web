@@ -16,7 +16,7 @@ export default defineConfig({
             this.emitFile({
               type: 'asset',
               fileName: slug + '/index.html',
-              source: `<!doctype html><html lang="en"><meta charset="utf-8"><title>Gina’s Garden Lodges</title><meta http-equiv="refresh" content="0;url=../#read/${slug}"><a href="../#read/${slug}">Read the article</a></html>`,
+              source: `<!doctype html><html lang="en"><meta charset="utf-8"><title>Gina's Garden Lodges</title><meta http-equiv="refresh" content="0;url=../#read/${slug}"><a href="../#read/${slug}">Read the article</a></html>`,
             })
       },
     },

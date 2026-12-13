@@ -9,8 +9,8 @@ export function Aitutaki() {
           From garden <i>to lagoon</i>
         </h2>
         <p>
-          It’s a five-minute walk to the village shops and ten minutes on foot
-          to Tautu Landing for a swim or a picnic. Arutanga’s harbour and market
+          It's a five-minute walk to the village shops and ten minutes on foot
+          to Tautu Landing for a swim or a picnic. Arutanga's harbour and market
           are a ten-minute drive away.
         </p>
         <p>
