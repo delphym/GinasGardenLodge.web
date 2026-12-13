@@ -10,4 +10,4 @@ Property details from https://ginasaitutaki.com/. The eight photographs, six add
 
 The six original articles are in `src/data/content.json`. Their 22 images are in `public/originals/`. Our Story opens the articles, including the original homepage. The five original WordPress paths redirect to their articles in the production build. The About Us rates expired in March 2023.
 
-Run npm run build and open dist/Preview.html for an offline preview.
+Run `npm run build` and `open dist/Preview.html` for an offline preview.
