@@ -9,7 +9,6 @@ import { Aitutaki } from './components/Aitutaki'
 import { OurStory } from './components/OurStory'
 import { Article } from './components/Article'
 import { Footer } from './components/Footer'
-import { GoToTop } from './components/GoToTop'
 export function App() {
   const story = useStory()
   useEffect(() => {
@@ -55,8 +54,7 @@ export function App() {
           <OurStory enquire={enquire} />
         </main>
       )}
-      <Footer />
-      {modal === null && <GoToTop />}
+      <Footer lagoon={theme} showNavigation={modal === null} />
       {modal !== null && (
         <MediaDialog
           modal={modal}

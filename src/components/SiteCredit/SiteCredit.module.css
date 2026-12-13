@@ -1,0 +1,22 @@
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.credit img {
+  display: block;
+  width: 8rem;
+  height: auto;
+}
+
+.credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.credit[data-background='dark'] img {
+  filter: brightness(1.35);
+}

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { type RefObject, useEffect, useState } from 'react'
 import { Icon } from './Icon'
 
-export function GoToTop() {
+export function GoToTop({ anchor }: { anchor: RefObject<HTMLElement | null> }) {
+  const [clearance, setClearance] = useState(0)
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
@@ -9,6 +10,11 @@ export function GoToTop() {
       const page = document.documentElement
       const distance = page.scrollHeight - page.clientHeight
       const offset = window.scrollY
+      const rect = anchor.current?.getBoundingClientRect()
+      if (rect) {
+        const center = rect.top + rect.height / 2
+        setClearance(Math.max(0, page.clientHeight - center))
+      }
       setProgress(offset > 400 && distance > 0 ? Math.min(1, offset / distance) : 0)
     }
     const observer = new ResizeObserver(update)
@@ -21,7 +27,7 @@ export function GoToTop() {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [])
+  }, [anchor])
 
   function goToTop() {
     document.querySelector('main')?.focus({ preventScroll: true })
@@ -32,6 +38,7 @@ export function GoToTop() {
   return (
     <button
       className="btn go-to-top"
+      style={{ bottom: `max(var(--top-button-gap), ${clearance}px - var(--top-button-size) / 2)` }}
       aria-label="Go to top"
       title="Go to top"
       onClick={goToTop}

@@ -63,7 +63,7 @@ details[open] summary:after{content:'−'}
 .gallery-group h3{font:400 clamp(2.25rem,4.1vw,5rem)/1.08 Georgia,serif;letter-spacing:-.045em;margin:18px 0 26px;text-wrap:balance}
 .gallery img{width:100%;aspect-ratio:1.2;object-fit:cover;transition:transform .4s}
 .gallery button:hover img{transform:scale(1.05)}
-footer{padding:38px var(--edge)}
+footer{padding:38px var(--edge) 20px}
 dialog{margin:auto;max-height:92svh}
 dialog::backdrop{background:#071a16dc}
 .form{width:min(94%,560px);border-radius:20px}
@@ -101,7 +101,7 @@ h1{font-size:clamp(2.9rem,12.9vw,5rem);margin:18px 0;line-height:1.04}
 .split{display:flex;flex-direction:column;gap:34px;align-items:stretch}
 #the-lodges .feature{order:2}
 .feature{min-height:0;height:65vw}
-footer{flex-direction:column;text-align:center}
+.footer-contacts{flex-direction:column;text-align:center}
 .gallery button{border-radius:10px}
 }
 @media(max-width:365px){.brand img{width:30px}.theme,.burger{width:30px}.heroText>div:last-child{gap:10px}.light{padding:0 12px}.film span{width:30px;height:30px}}
@@ -143,9 +143,11 @@ footer{flex-direction:column;text-align:center}
   position: fixed;
   z-index: 20;
   right: max(16px, 2vw, env(safe-area-inset-right));
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  width: 48px;
-  height: 48px;
+  --top-button-gap: calc(20px + env(safe-area-inset-bottom));
+  --top-button-size: 48px;
+  width: var(--top-button-size);
+  height: var(--top-button-size);
+  min-height: 0;
   padding: 0;
   box-shadow: 0 3px 14px #062d2440;
   border: 1px solid #ffffff66;
@@ -161,4 +163,34 @@ footer{flex-direction:column;text-align:center}
   stroke: currentColor;
   stroke-width: 3;
   pointer-events: none;
+}
+
+@media (min-width: 761px) {
+  .footer-contacts { padding-right: max(0px, calc(84px + 2vw - var(--edge))) }
+}
+.footer-contacts a[href^="mailto:"] { line-height: 32px }
+.footer-credits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+}
+@media (max-width: 760px) {
+  .footer-credits {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 0 env(safe-area-inset-bottom);
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .footer-contacts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+  }
+  .footer-contacts > :nth-child(even) { justify-self: end }
 }
