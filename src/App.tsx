@@ -9,6 +9,7 @@ import { Aitutaki } from './components/Aitutaki'
 import { OurStory } from './components/OurStory'
 import { Article } from './components/Article'
 import { Footer } from './components/Footer'
+import { GoToTop } from './components/GoToTop'
 export function App() {
   const story = useStory()
   useEffect(() => {
@@ -46,7 +47,7 @@ export function App() {
       {story ? (
         <Article story={story} enquire={enquire} />
       ) : (
-        <main>
+        <main tabIndex={-1}>
           <Hero playFilm={() => setModal('film')} blocked={modal !== null} />
           <Lodges enquire={enquire} />
           <Gallery onOpen={setModal} />
@@ -55,6 +56,7 @@ export function App() {
         </main>
       )}
       <Footer />
+      {modal === null && <GoToTop />}
       {modal !== null && (
         <MediaDialog
           modal={modal}
