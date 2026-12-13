@@ -9,8 +9,8 @@ export function Aitutaki() {
           From garden <i>to lagoon</i>
         </h2>
         <p>
-          It’s a five-minute walk to the village shops and ten minutes on foot
-          to Tautu Landing for a swim or a picnic. Arutanga’s harbour and market
+          It's a five-minute walk to the village shops and ten minutes on foot
+          to Tautu Landing for a swim or a picnic. Arutanga's harbour and market
           are a ten-minute drive away.
         </p>
         <p>
@@ -38,7 +38,9 @@ export function Aitutaki() {
       <img
         className="feature"
         loading="lazy"
-        src="./sunrise.jpg"
+        src="./sunrise.webp"
+        srcSet="./medium/sunrise.webp 960w, ./sunrise.webp 1920w"
+        sizes="(max-width: 760px) 90vw, 45vw"
         alt={photos[3][1]}
       />
     </section>

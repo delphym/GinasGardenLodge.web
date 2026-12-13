@@ -15,7 +15,7 @@ const chapters = [
     slug: 'why-stay-with-us',
     title: 'Why Stay With Us?',
     image: 'garden',
-    category: 'Staying at Gina’s',
+    category: "Staying at Gina's",
   },
   {
     slug: 'about-us',
@@ -44,7 +44,7 @@ const chapters = [
 ]
 const home = {
   slug: 'home',
-  title: 'Gina’s Garden Lodges',
+  title: "Gina's Garden Lodges",
   image: 'lodge',
   category: 'About the lodges',
 }

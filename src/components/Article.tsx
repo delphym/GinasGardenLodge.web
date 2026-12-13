@@ -39,7 +39,12 @@ export function Article({
   return (
     <main className="reading" id="reading" tabIndex={-1}>
       <div className="banner">
-        <img src={'./' + story.image + '.jpg'} alt="" />
+        <img
+          src={'./' + story.image + '.webp'}
+          srcSet={`./medium/${story.image}.webp 960w, ./${story.image}.webp 1920w`}
+          sizes="100vw"
+          alt=""
+        />
         <div>
           <div className="eyebrow">{story.category}</div>
           <h1>{story.title}</h1>

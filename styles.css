@@ -1,6 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@source "./src/**/*.tsx";
+@source "./index.html";
+
+button:enabled { cursor: pointer }
 
 :root{--paper:white;--ink:#163f35;--body:#485b54;--tint:#f2f6ef;--button:#185343;--accent:#c0513c;--line:#d3ded6;--edge:6%;--head:88px}
 .lagoon{--paper:#1a615d;--ink:#fff9dd;--body:#edfffa;--tint:#277471;--button:#ffb285;--accent:#ffd199;--line:#7ea7a1}
@@ -44,6 +46,11 @@ p{font-size:1.07rem;line-height:1.75;color:var(--body);margin-bottom:1.4rem}
 .hero .controls,.dots{position:absolute;z-index:11;bottom:32px}
 .hero .controls{right:var(--edge)}
 .dots{left:8%}
+.slide-count{display:none}
+@media(max-width:600px){
+  .hero .dots{display:none}
+  .slide-count{display:block;position:absolute;left:6%;bottom:20px;z-index:11;line-height:44px;font-variant-numeric:tabular-nums;letter-spacing:.12em;text-shadow:0 1px 4px #000}
+}
 .dots button{height:44px;width:24px;display:grid;place-items:center}
 .dots button:before{content:'';width:9px;height:9px;border-radius:50%;background:#ffffff80}
 .dots button[aria-pressed=true]:before{background:white;outline:1px solid white;outline-offset:4px}
@@ -129,8 +136,21 @@ h1{font-size:clamp(2.9rem,12.9vw,5rem);margin:18px 0;line-height:1.04}
 .original-gallery figcaption{font-size:.95rem;margin-top:8px;text-align:center}
 @media(max-width:650px){.stories{gap:12px}.stories a{width:100%;font-size:1.3rem}.stories img{height:72px;width:72px}.reading article{margin:36px auto 60px}}
 
-.hero img{transition:opacity .85s ease}
-.hero img[aria-hidden=true]{opacity:0}
+.hero img { z-index: -1 }
+.hero img[aria-hidden=true] { visibility: hidden }
+.hero img[data-outgoing] { visibility: visible; z-index: -2 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-transitioning] img[aria-hidden=false] { animation: hero-in 1.4s ease-in-out }
+  .hero img[data-outgoing] { animation: hero-out 1.4s ease-in-out }
+}
+@keyframes hero-in {
+  from { opacity: 0; filter: blur(4px) }
+  to { opacity: 1; filter: blur(0) }
+}
+@keyframes hero-out {
+  from { filter: blur(0) }
+  to { filter: blur(4px) }
+}
 @media(min-width:761px){
  #the-lodges .feature{align-self:start;height:clamp(500px,46vw,640px)}
 }

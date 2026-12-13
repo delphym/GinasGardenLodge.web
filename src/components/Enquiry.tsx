@@ -14,7 +14,7 @@ export function Enquiry() {
       onSubmit={(e) => {
         e.preventDefault()
         const data = new FormData(e.currentTarget)
-        const body = `Kia orana Queen Manarangi Tutai,\n\nCould you please confirm availability and rates for a stay at Gina’s Garden Lodges?\n\nArrival: ${arrival}\nDeparture: ${data.get('end')}\nAdults: ${data.get('adults')}\nChildren: ${data.get('children')}\n\n${data.get('message')}\n\nThank you,\n${data.get('name')}`
+        const body = `Kia orana Queen Manarangi Tutai,\n\nCould you please confirm availability and rates for a stay at Gina's Garden Lodges?\n\nArrival: ${arrival}\nDeparture: ${data.get('end')}\nAdults: ${data.get('adults')}\nChildren: ${data.get('children')}\n\n${data.get('message')}\n\nThank you,\n${data.get('name')}`
         setDraft(body)
         window.location.href =
           'mailto:' +
@@ -27,7 +27,7 @@ export function Enquiry() {
     >
       <h2>Enquire about a stay</h2>
       <p>
-        Ask Queen Manarangi Tutai about rates and availability. You’ll review
+        Ask Queen Manarangi Tutai about rates and availability. You'll review
         and send the enquiry in your email app.
       </p>
       <label>
@@ -77,7 +77,7 @@ export function Enquiry() {
       <button className="btn">Open email draft</button>
       {draft && (
         <label>
-          If your email app didn’t open, copy this message
+          If your email app didn't open, copy this message
           <textarea
             readOnly
             rows={5}

@@ -1,10 +1,10 @@
-# Gina’s Garden Lodges
+# Gina's Garden Lodges
 
-React, TypeScript, Vite and Tailwind CSS. Use Node 22.12+ and npm ci, then npm run dev. Run npm run build to type-check and create dist for static hosting. The production preview can be served with npm run preview.
+React 19, TypeScript 7, Vite 8 and Tailwind CSS 4 with the React and Tailwind Vite plugins. Use Node 22.12+ and `npm ci`, then `npm run dev`. Run `npm run build` to type-check and create dist for static hosting. The production preview can be served with `npm run preview`.
 
 The enquiry form builds a mailto draft. It does not transmit information to a server, charge guests or reserve rooms. The selected theme is stored locally. Review the accommodation details, contact address and permission to publish with the property owner before public release.
 
-Property details from https://ginasaitutaki.com/. The eight photographs, three additional Hero frames and 37-second silent film are from Daniel’s September 2026 DJI album. Only optimised derivatives are included. The film loads when opened.
+Property details from https://ginasaitutaki.com/. The eight photographs, six additional Hero frames and 27.5-second film are from Daniel's September 2026 DJI album. Only optimised derivatives are included. The film loads when opened, starts muted and currently has no audio track. Full-size WebP images open from gallery thumbnails. The local, Git-ignored `media-archive/` holds the prior assets. They can also be retrieved from `public/` at commit `0406b88`.
 
 ## Original website content
 

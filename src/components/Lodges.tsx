@@ -2,7 +2,13 @@ import { photos } from '../data/photos'
 export function Lodges({ enquire }: { enquire: () => void }) {
   return (
     <section id="the-lodges" className="split wrap">
-      <img className="feature" src="./aerial.jpg" alt={photos[1][1]} />
+      <img
+        className="feature"
+        src="./aerial.webp"
+        srcSet="./medium/aerial.webp 960w, ./aerial.webp 1920w"
+        sizes="(max-width: 760px) 90vw, 45vw"
+        alt={photos[1][1]}
+      />
       <div>
         <div className="eyebrow">The lodges</div>
         <h2>
@@ -17,7 +23,7 @@ export function Lodges({ enquire }: { enquire: () => void }) {
           [
             'Why stay here?',
             <>
-              Locally owned and built on family land, Gina’s welcomes children
+              Locally owned and built on family land, Gina's welcomes children
               of every age.{' '}
               <a className="underline" href="#read/why-stay-with-us">
                 Discover life in Tautu
@@ -27,7 +33,7 @@ export function Lodges({ enquire }: { enquire: () => void }) {
           ],
           [
             'Beds & guests',
-            'Each lodge sleeps up to four adults, or three adults and two children. There’s a double and a single downstairs, with two singles in the loft.',
+            "Each lodge sleeps up to four adults, or three adults and two children. There's a double and a single downstairs, with two singles in the loft.",
           ],
           [
             'Kitchen & bathroom',
