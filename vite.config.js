@@ -1,7 +1,13 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import content from './src/data/content.json' with { type: 'json' }
-export default {
+
+export default defineConfig({
   base: './',
   plugins: [
+    react(),
+    tailwindcss(),
     {
       name: 'original-permalinks',
       generateBundle() {
@@ -15,4 +21,4 @@ export default {
       },
     },
   ],
-}
+})

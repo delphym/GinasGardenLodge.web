@@ -1,6 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@source "./src/**/*.tsx";
+@source "./index.html";
+
+button:enabled { cursor: pointer }
 
 :root{--paper:white;--ink:#163f35;--body:#485b54;--tint:#f2f6ef;--button:#185343;--accent:#c0513c;--line:#d3ded6;--edge:6%;--head:88px}
 .lagoon{--paper:#1a615d;--ink:#fff9dd;--body:#edfffa;--tint:#277471;--button:#ffb285;--accent:#ffd199;--line:#7ea7a1}
