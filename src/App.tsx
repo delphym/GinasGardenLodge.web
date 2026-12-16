@@ -20,6 +20,10 @@ export function App() {
       )
   }, [story])
   const [theme, setTheme] = useState(() => {
+    const requestedTheme = new URLSearchParams(location.search).get('theme')
+    if (requestedTheme === 'lagoon' || requestedTheme === 'white')
+      return requestedTheme === 'lagoon'
+
     try {
       return localStorage.getItem('gina-theme') === 'lagoon'
     } catch {
